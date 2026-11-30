@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="深时档案：把地球 46 亿年压缩成一天。一个关于地层、标本与人类位置的暗色视觉档案。">
+<title>深时档案 / Deep Time Archive</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308090b'/%3E%3Cpath d='M12 44h40M12 36h40M12 28h40M12 20h40' stroke='%23eeefea' stroke-width='1'/%3E%3Ccircle cx='44' cy='28' r='5' fill='%23d7ecaa'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   深时档案 / DEEP TIME ARCHIVE
+   Self-hosted type, no frameworks, no external requests.
+   ============================================================ */
+@font-face{
+  font-family:"Outfit";
+  src:url("assets/fonts/Outfit.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Manrope";
+  src:url("assets/fonts/Manrope.woff2") format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+}
+:root{
+  color-scheme:dark;
+  --bg:#08090b;
+  --surface:#101315;
+  --ink:#eeefea;
+  --muted:#b7c0bf;
+  --faint:#8c9794;
+  --line:#292e2f;
+  --line-soft:#1c2021;
+  --ice:#acd6e4;
+  --lichen:#d7ecaa;
+  --warm:#c79a6b;
+  --gutter:clamp(20px,5.4vw,92px);
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --reading:1.125rem;
+  --copy:1rem;
+  --caption:.875rem;
+  --note:.75rem;
+  --index:.6875rem;
+  --prose:35em;
+  --display:"Outfit","Microsoft YaHei","PingFang SC",sans-serif;
+  --sans:"Manrope","Microsoft YaHei","PingFang SC",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  font-family:var(--sans);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-size:var(--copy);line-height:1.7;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+::selection{background:var(--lichen);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- atmosphere ---------- */
+#aurora{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78}
+.atmosphere{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70% 52% at 50% 14%,rgba(14,23,30,.12),transparent 70%),
+    linear-gradient(180deg,rgba(8,9,11,.25),rgba(8,9,11,.05) 40%,rgba(8,9,11,.8) 100%);
+}
+.grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  mix-blend-mode:screen;
+}
+.page{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  height:74px;padding:0 var(--gutter);
+  border-bottom:1px solid transparent;
+  transition:background .2s var(--ease),border-color .2s var(--ease),height .2s var(--ease);
+}
+.site-head.is-scrolled{background:rgba(8,9,11,.86);backdrop-filter:blur(16px);border-bottom-color:var(--line-soft);height:62px}
+.brand{display:flex;align-items:center;gap:.72rem;min-width:0}
+.brand-mark{
+  display:grid;place-items:center;width:31px;height:31px;
+  border:1px solid var(--line);font:500 10px/1 var(--display);
+  letter-spacing:.12em;color:var(--ice);
+}
+.brand-copy{display:flex;flex-direction:column;gap:.1rem;line-height:1.1}
+.brand-copy b{font:500 .92rem/1 var(--display);letter-spacing:.08em}
+.brand-copy em{font:400 9px/1 var(--display);font-style:normal;letter-spacing:.22em;color:var(--faint)}
+.site-nav{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.8rem)}
+.site-nav a{position:relative;font-size:.77rem;letter-spacing:.08em;color:var(--muted);transition:color .2s var(--ease)}
+.site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-.42rem;height:1px;background:var(--lichen);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.site-nav a:hover,.site-nav a:focus-visible{color:var(--ink)}
+.site-nav a:hover::after,.site-nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.head-meta{display:flex;align-items:center;gap:.8rem;font:400 10px/1.2 var(--display);letter-spacing:.16em;color:var(--faint);white-space:nowrap}
+.head-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--lichen);box-shadow:0 0 0 4px rgba(215,236,170,.08)}
+.read-progress{position:fixed;left:0;top:0;height:1px;z-index:60;background:var(--ice);width:0;pointer-events:none}
+
+/* ---------- shared ---------- */
+.wrap{position:relative;z-index:2}
+.kicker{display:flex;align-items:center;gap:.8rem;font:400 10px/1.3 var(--display);letter-spacing:.2em;color:var(--faint)}
+.kicker::before{content:"";width:22px;height:1px;background:var(--ice);opacity:.7}
+.mono{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .62s var(--ease),transform .62s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;scroll-margin-top:74px;min-height:calc(100svh - 74px);overflow:clip;padding:clamp(1.6rem,3vw,3rem) var(--gutter) 2rem;
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;overflow:hidden;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;padding-top:1rem}
+.hero-issue{display:flex;flex-direction:column;gap:.35rem;font:400 9px/1.4 var(--display);letter-spacing:.18em;color:var(--faint)}
+.hero-issue b{color:var(--ice);font-weight:500}
+.hero-word{position:relative;margin:clamp(.3rem,1.6vh,1.2rem) 0 0;line-height:.78;white-space:nowrap}
+.hero-word .display{
+  display:block;font-family:var(--display);font-weight:500;
+  font-size:clamp(4rem,12.5vw,13.4rem);letter-spacing:-.06em;
+  color:var(--ink);text-wrap:balance;
+}
+.hero-word .cn{
+  position:absolute;right:0;top:.2em;writing-mode:vertical-rl;
+  font:400 10px/1.2 var(--display);letter-spacing:.34em;color:var(--faint);
+}
+.hero-stage{position:relative;flex:1;min-height:clamp(280px,39vw,470px);display:flex;align-items:center;justify-content:center}
+.hero-rail{
+  position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:.9rem;z-index:4;
+  font:400 9px/1.35 var(--display);letter-spacing:.14em;color:var(--faint);
+}
+.hero-rail .rail-label{color:var(--ice)}
+.hero-rail .rail-num{opacity:.5}
+.hero-rail .rail-item{display:flex;align-items:baseline;gap:.55rem;width:max-content}
+.hero-rail .rail-item b{font-weight:400;color:var(--muted);font-size:.67rem;letter-spacing:.07em}
+.hero-aside{
+  position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.7rem;
+  writing-mode:vertical-rl;font:400 9px/1.2 var(--display);letter-spacing:.28em;color:var(--faint);
+}
+.hero-aside b{color:var(--lichen);font-weight:400}
+.cover-flow{position:relative;z-index:3;width:min(100%,980px);margin:0 auto;perspective:1400px}
+.cover-stage{
+  position:relative;width:100%;height:clamp(250px,32vw,390px);
+  transform-style:preserve-3d;
+}
+.cover-card{
+  position:absolute;left:50%;top:50%;width:clamp(260px,40vw,590px);aspect-ratio:16/10;
+  margin:0;border:1px solid rgba(238,239,234,.18);background:var(--surface);
+  transform:translate(-50%,-50%);transform-style:preserve-3d;will-change:transform,opacity;
+  transition:transform .48s var(--ease),opacity .48s var(--ease),filter .48s var(--ease);
+  will-change:transform,opacity,filter;overflow:hidden;
+}
+.cover-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.07) brightness(.7);transform:translate3d(0,var(--cover-y,0px),0) scale(1.06);transition:filter .48s var(--ease);will-change:transform}
+.cover-card.is-active img{filter:saturate(.82) contrast(1.06) brightness(.86)}
+.cover-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(4,6,7,.72));pointer-events:none}
+.cover-card .corner{position:absolute;width:15px;height:15px;z-index:3;border-color:rgba(238,239,234,.72);border-style:solid;pointer-events:none}
+.cover-card .tl{left:8px;top:8px;border-width:1px 0 0 1px}
+.cover-card .tr{right:8px;top:8px;border-width:1px 1px 0 0}
+.cover-card .bl{left:8px;bottom:8px;border-width:0 0 1px 1px}
+.cover-card .br{right:8px;bottom:8px;border-width:0 1px 1px 0}
+.cover-card .cover-inside{position:absolute;left:1.3rem;right:1.3rem;bottom:1rem;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:1rem;font:400 9px/1.5 var(--display);letter-spacing:.12em;color:rgba(238,239,234,.82)}
+.cover-card .cover-inside b{display:block;font-size:.72rem;font-weight:500;letter-spacing:.14em;color:var(--ink)}
+.cover-card .cover-inside span{display:block;color:rgba(238,239,234,.48)}
+.cover-card .cover-age{white-space:nowrap;color:var(--lichen)}
+.cover-arrow{
+  position:absolute;top:50%;z-index:12;width:43px;height:43px;border:1px solid var(--line);
+  border-radius:50%;display:grid;place-items:center;color:var(--muted);
+  transform:translateY(-50%);transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+.cover-arrow:hover,.cover-arrow:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cover-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3}
+.cover-arrow.prev{left:0}
+.cover-arrow.next{right:0}
+.cover-caption{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.75rem;min-height:3rem}
+.cover-caption-left{display:flex;align-items:baseline;gap:1.1rem;min-width:0}
+.cover-caption-left .cat{font:400 9px/1.2 var(--display);letter-spacing:.18em;color:var(--ice)}
+.cover-caption-left h2{margin:0;font:400 clamp(1.05rem,1.6vw,1.45rem)/1.2 var(--sans);letter-spacing:.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover-caption-left .en{font:400 9px/1 var(--display);letter-spacing:.18em;color:var(--faint);white-space:nowrap}
+.cover-count{font:400 10px/1 var(--display);letter-spacing:.12em;color:var(--faint);white-space:nowrap}
+.cover-controls{display:flex;align-items:center;gap:.7rem;margin-top:.9rem;min-height:42px}
+.cover-thumbs{display:flex;gap:.55rem;align-items:center;flex:1;min-width:0;overflow:auto;scrollbar-width:none;padding:2px 0}
+.cover-thumbs::-webkit-scrollbar{display:none}
+.thumb{
+  position:relative;flex:0 0 auto;width:62px;height:38px;border:1px solid var(--line);overflow:hidden;opacity:.42;
+  transition:opacity .2s var(--ease),border-color .2s var(--ease);background:var(--surface);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.7)}
+.thumb.is-active{opacity:1;border-color:var(--ice)}
+.thumb:hover,.thumb:focus-visible{opacity:.85}
+.cover-drag-hint{font:400 9px/1 var(--display);letter-spacing:.12em;color:var(--faint);white-space:nowrap;display:flex;align-items:center;gap:.45rem}
+.cover-drag-hint::before{content:"";width:18px;height:1px;background:var(--line)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding-top:.4rem}
+.hero-foot .statement{max-width:24em;font-size:clamp(.9rem,1.25vw,1.02rem);line-height:1.8;color:var(--muted)}
+.hero-foot .statement b{font-weight:500;color:var(--ink)}
+.scroll-cue{display:flex;align-items:center;gap:.8rem;font:400 9px/1 var(--display);letter-spacing:.24em;color:var(--faint);white-space:nowrap}
+.scroll-cue::after{content:"";width:1px;height:34px;background:linear-gradient(var(--ice),transparent);animation:cue 2.6s var(--ease) infinite}
+@keyframes cue{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.35}50%{transform:scaleY(1);opacity:1}}
+
+/* ---------- sections ---------- */
+.section{position:relative;scroll-margin-top:74px;padding:clamp(5.5rem,10vw,9rem) var(--gutter);border-top:1px solid var(--line-soft)}
+.section-head{display:grid;grid-template-columns:minmax(8rem,.6fr) minmax(0,1.4fr);gap:clamp(2rem,6vw,7rem);align-items:start;margin-bottom:clamp(2.8rem,6vw,5rem)}
+.sec-index{display:flex;flex-direction:column;gap:.55rem;font:400 10px/1.3 var(--display);letter-spacing:.2em;color:var(--faint)}
+.sec-index b{font-weight:400;color:var(--ice)}
+.sec-index span{max-width:12em;font-size:.72rem;line-height:1.7;letter-spacing:.03em;color:var(--muted)}
+.sec-title{font:400 clamp(2.4rem,5vw,5.2rem)/1.03 var(--sans);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.sec-title small{display:block;margin-top:.8rem;font:400 10px/1.4 var(--display);letter-spacing:.2em;color:var(--faint)}
+.sec-lead{max-width:var(--prose);font-size:var(--reading);line-height:1.85;color:var(--muted);margin-top:1.4rem;text-wrap:pretty}
+
+/* ---------- strata ---------- */
+.strata-grid{display:grid;grid-template-columns:.68fr 1.32fr;gap:clamp(2rem,7vw,7rem);align-items:start}
+.strata-side{position:sticky;top:96px;align-self:start;display:grid;grid-template-columns:42px 1fr;gap:1.4rem;align-items:start}
+.core{position:relative;width:28px;height:clamp(280px,36vw,420px);display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.core-seg{flex:1;position:relative;opacity:.38;transition:opacity .35s var(--ease),transform .35s var(--ease);transform-origin:left}
+.core-seg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(8,9,11,.65)}
+.core-seg.is-active{opacity:1;transform:scaleX(1.14)}
+.core-seg span{position:absolute;left:34px;top:50%;transform:translateY(-50%);font:400 8px/1 var(--display);letter-spacing:.1em;color:var(--faint);white-space:nowrap;opacity:0;transition:opacity .2s}
+.core-seg.is-active span{opacity:1;color:var(--ice)}
+.strata-readout{padding-top:.2rem}
+.strata-readout .kicker{margin-bottom:1rem}
+.strata-age{font:400 clamp(3.2rem,6.5vw,6.8rem)/.8 var(--display);letter-spacing:-.07em;color:var(--ink);font-variant-numeric:tabular-nums}
+.strata-age small{font-size:.22em;letter-spacing:.1em;color:var(--ice);margin-left:.25em;vertical-align:.9em}
+.strata-name{margin-top:1.2rem;font:400 1.35rem/1.2 var(--sans);color:var(--ink)}
+.strata-name span{display:block;margin-top:.35rem;font:400 9px/1 var(--display);letter-spacing:.18em;color:var(--faint)}
+.strata-note{max-width:23em;margin-top:1.2rem;font-size:.84rem;line-height:1.8;color:var(--muted)}
+.strata-list{border-top:1px solid var(--line)}
+.strata-row{
+  display:grid;grid-template-columns:6.6em 1.5em 1fr;gap:1.4rem;align-items:start;
+  padding:clamp(1.4rem,2.6vw,2.2rem) 0;border-bottom:1px solid var(--line-soft);
+  opacity:.42;transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+.strata-row:hover,.strata-row.is-active{opacity:1}
+.strata-row.is-active{transform:translateX(.45rem)}
+.strata-row .row-age{font:400 9px/1.5 var(--display);letter-spacing:.1em;color:var(--ice);white-space:nowrap;padding-top:.25rem}
+.strata-row .row-mark{position:relative;min-height:100%;height:100%;border-left:1px solid var(--line);margin-left:.4rem}
+.strata-row .row-mark::before{content:"";position:absolute;left:-2px;top:.35rem;width:3px;height:3px;border-radius:50%;background:var(--line);transition:background .25s}
+.strata-row.is-active .row-mark::before{background:var(--lichen);box-shadow:0 0 0 4px rgba(215,236,170,.12)}
+.strata-row h3{margin:0;font:400 clamp(1.15rem,1.8vw,1.55rem)/1.25 var(--sans);letter-spacing:.01em;color:var(--ink)}
+.strata-row h3 span{margin-left:.6rem;font:400 8px/1 var(--display);letter-spacing:.16em;color:var(--faint);vertical-align:.25em}
+.strata-row p{max-width:33em;margin-top:.55rem;font-size:.84rem;line-height:1.8;color:var(--muted);text-wrap:pretty}
+
+/* ---------- specimens ---------- */
+.filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:1.8rem}
+.filter-btn{
+  padding:.45rem .78rem;border:1px solid var(--line);font-size:.68rem;letter-spacing:.09em;color:var(--faint);
+  transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+}
+.filter-btn:hover,.filter-btn:focus-visible{color:var(--ink);border-color:var(--faint)}
+.filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filter-count{margin-left:auto;font:400 9px/1 var(--display);letter-spacing:.12em;color:var(--faint)}
+.spec-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.spec-card{position:relative;grid-column:span 4;min-width:0;background:var(--bg);margin:0;overflow:hidden;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.spec-card.is-hidden{display:none}
+.spec-card.is-feature{grid-column:span 7}
+.spec-card:nth-child(2){grid-column:span 5}
+.spec-card.is-feature .spec-thumb{aspect-ratio:16/10}
+.spec-thumb{display:block;position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:var(--surface);text-align:left}
+.spec-thumb img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;filter:saturate(.62) contrast(1.06) brightness(.75);transform:translate3d(0,var(--img-y,0px),0) scale(1.02);transition:transform .25s linear,filter .4s var(--ease);will-change:transform}
+.spec-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(5,7,8,.82));pointer-events:none}
+.spec-thumb:hover img,.spec-thumb:focus-visible img{transform:translate3d(0,var(--img-y,0px),0) scale(1.07);filter:saturate(.78) contrast(1.04) brightness(.9)}
+.spec-thumb .spec-no{position:absolute;left:1rem;top:.9rem;z-index:2;font:400 9px/1 var(--display);letter-spacing:.12em;color:var(--lichen)}
+.spec-thumb .spec-arrow{position:absolute;right:1rem;top:.85rem;z-index:2;width:15px;height:15px;color:var(--ink);opacity:.55}
+.spec-caption{position:absolute;left:1rem;right:1rem;bottom:.9rem;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:1rem;pointer-events:none}
+.spec-caption h3{margin:0;font:400 clamp(.95rem,1.4vw,1.2rem)/1.2 var(--sans);color:var(--ink)}
+.spec-caption p{margin-top:.28rem;font:400 8px/1.3 var(--display);letter-spacing:.13em;color:rgba(238,239,234,.55)}
+.spec-age{font:400 8px/1.3 var(--display);letter-spacing:.1em;color:var(--ice);white-space:nowrap;text-align:right}
+.spec-empty{grid-column:1/-1;padding:3rem 1.2rem;text-align:center;color:var(--faint);font-size:.85rem}
+
+/* ---------- day / deep time clock ---------- */
+.day-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.day-copy .day-big{font:400 clamp(4rem,10vw,10rem)/.8 var(--display);letter-spacing:-.07em;color:var(--ink);margin:.65rem 0 1.8rem;font-variant-numeric:tabular-nums}
+.day-copy .day-big small{font-size:.18em;letter-spacing:.12em;color:var(--ice);vertical-align:.7em;margin-left:.5em}
+.day-copy p{max-width:31em;font-size:var(--reading);line-height:1.85;color:var(--muted);text-wrap:pretty}
+.day-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.day-facts b{display:block;font:400 1.15rem/1 var(--display);color:var(--ice);font-variant-numeric:tabular-nums}
+.day-facts span{display:block;margin-top:.45rem;font-size:.68rem;line-height:1.5;color:var(--faint)}
+.clock-shell{position:relative;max-width:540px;margin-left:auto}
+.clock-dial{position:relative;width:100%;aspect-ratio:1}
+.clock-dial svg{width:100%;height:100%;overflow:visible}
+.clock-dial .rail{fill:none;stroke:var(--line);stroke-width:1}
+.clock-dial .rail-soft{fill:none;stroke:var(--line-soft);stroke-width:1}
+.clock-dial .arc{fill:none;stroke:var(--ice);stroke-width:1.4;stroke-linecap:butt;transition:stroke-dashoffset .25s linear}
+.clock-dial .tick{stroke:var(--faint);stroke-width:1}
+.clock-dial .tick.major{stroke:var(--muted)}
+.clock-dial .event-dot{fill:var(--surface);stroke:var(--muted);stroke-width:1;cursor:pointer;transition:fill .2s,stroke .2s,r .2s}
+.clock-dial .event-dot.is-active{fill:var(--lichen);stroke:var(--lichen)}
+.clock-dial .event-dot:hover{stroke:var(--ice)}
+.clock-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.clock-center .clock-time{font:400 clamp(2.2rem,4.5vw,4rem)/.9 var(--display);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock-center .clock-time small{display:block;margin-top:.65rem;font:400 8px/1 var(--display);letter-spacing:.2em;color:var(--faint)}
+.clock-center .clock-event{margin-top:.9rem;font:400 .82rem/1.4 var(--sans);color:var(--ice)}
+.clock-center .clock-age{margin-top:.22rem;font:400 8px/1.2 var(--display);letter-spacing:.12em;color:var(--faint)}
+.clock-controls{margin-top:1.2rem;display:flex;align-items:center;gap:1rem}
+.clock-range{--p:100%;appearance:none;-webkit-appearance:none;width:100%;height:24px;background:transparent;cursor:pointer}
+.clock-range::-webkit-slider-runnable-track{height:1px;background:linear-gradient(to right,var(--ice) var(--p),var(--line) var(--p))}
+.clock-range::-moz-range-track{height:1px;background:var(--line)}
+.clock-range::-moz-range-progress{height:1px;background:var(--ice)}
+.clock-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--ink);margin-top:-5px;border:1px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+.clock-range::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--ink);border:1px solid var(--bg)}
+.clock-scale{display:flex;justify-content:space-between;font:400 8px/1 var(--display);letter-spacing:.1em;color:var(--faint)}
+.event-list{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1.4rem}
+.event-btn{width:100%;display:grid;grid-template-columns:3.2em 1fr auto;gap:.7rem;align-items:baseline;padding:.62rem 0;border-top:1px solid var(--line-soft);text-align:left;color:var(--faint);transition:color .2s var(--ease)}
+.event-btn:hover,.event-btn:focus-visible,.event-btn.is-active{color:var(--ink)}
+.event-btn .ev-time{font:400 8px/1 var(--display);letter-spacing:.08em;color:var(--ice);font-variant-numeric:tabular-nums;white-space:nowrap}
+.event-btn .ev-name{font-size:.74rem;line-height:1.35}
+.event-btn .ev-age{font:400 7px/1.3 var(--display);letter-spacing:.08em;color:var(--faint);white-space:nowrap}
+.clock-caption{margin-top:1rem;font-size:.72rem;line-height:1.7;color:var(--faint)}
+
+/* ---------- about / colophon ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,7vw,7rem);align-items:start}
+.about-lead{max-width:34em;font-size:clamp(1.2rem,2.1vw,1.7rem);line-height:1.65;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.about-lead em{font-style:normal;color:var(--ice)}
+.about-body{max-width:var(--prose);margin-top:1.6rem;font-size:.85rem;line-height:1.9;color:var(--muted)}
+.about-body p+p{margin-top:1em}
+.credits{border-top:1px solid var(--line);padding-top:1.2rem}
+.credit-row{display:grid;grid-template-columns:7.5em 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line-soft);font-size:.72rem;line-height:1.7;color:var(--muted)}
+.credit-row span{font:400 8px/1.4 var(--display);letter-spacing:.14em;color:var(--faint)}
+.credit-row a{color:var(--ice);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.site-foot{padding:3.2rem var(--gutter) 2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.site-foot .foot-brand{font:400 clamp(2.3rem,5vw,5.4rem)/.8 var(--display);letter-spacing:-.06em;color:var(--ink)}
+.site-foot .foot-meta{text-align:right;font:400 9px/1.7 var(--display);letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,6,7,.94);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:5vw}
+.lightbox.is-open{display:flex}
+.lightbox figure{max-width:min(1100px,92vw);margin:0}
+.lightbox img{max-height:74vh;width:auto;max-width:100%;margin:0 auto;border:1px solid var(--line)}
+.lightbox figcaption{display:flex;justify-content:space-between;gap:2rem;margin-top:1rem;font-size:.8rem;color:var(--muted)}
+.lightbox figcaption b{color:var(--ink);font-weight:500}
+.lightbox .lb-close{position:absolute;right:5vw;top:4vh;width:36px;height:36px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+
+/* ---------- cursor ---------- */
+.cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--ink);z-index:120;pointer-events:none;mix-blend-mode:difference;transform:translate3d(-20px,-20px,0);opacity:0;transition:width .2s var(--ease),height .2s var(--ease),opacity .2s}
+.cursor::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(238,239,234,.68);border-radius:50%;transition:inset .2s var(--ease),border-color .2s var(--ease)}
+@media (pointer:fine){
+  .cursor.is-visible{opacity:1}
+}
+.cursor.is-active{width:15px;height:15px}
+.cursor.is-active::after{inset:-11px;border-color:var(--lichen)}
+
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#050607;transition:opacity .8s var(--ease),visibility .8s var(--ease)}
+.intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 8.7%,rgba(238,239,234,.026) 8.8%,transparent 8.9%);opacity:.75;pointer-events:none}
+.intro::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 48% at 50% 47%,rgba(20,42,48,.42),transparent 70%);pointer-events:none}
+.intro.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{position:relative;z-index:2;width:min(82vw,980px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.intro-top{width:100%;display:flex;justify-content:space-between;align-items:baseline;font:400 9px/1.3 var(--display);letter-spacing:.2em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:.8rem}
+.intro-word{margin:clamp(2.5rem,7vh,5rem) 0 1.5rem;font:500 clamp(4.4rem,13vw,12rem)/.76 var(--display);letter-spacing:-.065em;color:var(--ink);white-space:nowrap}
+.intro-word span{display:block;overflow:hidden;clip-path:inset(0 0 0 0)}
+.intro-word i{display:block;font-style:normal;transform:translateY(112%);animation:introLine 1s var(--ease) forwards}
+.intro-word span:nth-child(2) i{animation-delay:.14s;color:var(--ice)}
+@keyframes introLine{to{transform:translateY(0)}}
+.intro-sub{font:400 clamp(.85rem,1.2vw,1rem)/1.7 var(--sans);letter-spacing:.08em;color:var(--muted)}
+.intro-meter{position:relative;width:min(75vw,700px);height:1px;margin:clamp(2rem,5vh,3.4rem) 0 .9rem;background:var(--line);overflow:hidden}
+.intro-meter i{display:block;width:0;height:100%;background:var(--ice);transition:width .1s linear}
+.intro-bottom{width:min(75vw,700px);display:flex;justify-content:space-between;font:400 9px/1.2 var(--display);letter-spacing:.16em;color:var(--faint)}
+.intro-bottom b{font-weight:400;color:var(--ice);font-variant-numeric:tabular-nums}
+.intro-skip{position:absolute;right:0;bottom:-4.2rem;padding:.55rem .9rem;border:1px solid var(--line);font:400 9px/1 var(--display);letter-spacing:.16em;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.intro-skip:hover,.intro-skip:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.intro-lock{overflow:hidden}
+
+/* ---------- scale ---------- */
+.scale-board{border-top:1px solid var(--line);padding-top:clamp(1.5rem,3vw,2.4rem)}
+.scale-meta{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font:400 9px/1.3 var(--display);letter-spacing:.14em;color:var(--faint)}
+.scale-meta b{font-weight:400;color:var(--ice)}
+.scale-ruler{position:relative;height:90px;margin:clamp(1.4rem,3vw,2.4rem) 0 .6rem;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 4.545%)}
+.scale-ruler::before{content:"";position:absolute;left:0;right:0;top:38px;height:1px;background:var(--line)}
+.scale-ruler::after{content:"";position:absolute;right:0;top:18px;bottom:0;width:1px;background:var(--lichen)}
+.scale-now{position:absolute;right:0;top:-1.55rem;transform:none;font:400 8px/1 var(--display);letter-spacing:.12em;color:var(--lichen);white-space:nowrap;padding:0;text-align:right}
+.scale-humans{position:absolute;right:0;top:36px;width:3px;height:5px;background:var(--ice);box-shadow:0 0 0 5px rgba(172,214,228,.09)}
+.scale-end-labels{display:flex;justify-content:space-between;font:400 8px/1.2 var(--display);letter-spacing:.12em;color:var(--faint)}
+.scale-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(1.6rem,3vw,2.6rem)}
+.scale-stat{background:var(--bg);padding:clamp(1.1rem,2vw,1.7rem);min-height:9rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.scale-stat b{display:block;font:400 clamp(2rem,4vw,4rem)/.9 var(--display);letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+.scale-stat b em{font-size:.35em;letter-spacing:.06em;font-style:normal;color:var(--ice);vertical-align:.7em;margin-left:.25em}
+.scale-stat span{display:block;font-size:.7rem;line-height:1.6;color:var(--muted)}
+.scale-stat span small{display:block;font:400 8px/1.4 var(--display);letter-spacing:.08em;color:var(--faint);margin-top:.45rem}
+.scale-caption{max-width:var(--prose);margin-top:1.4rem;font-size:.84rem;line-height:1.85;color:var(--muted)}
+.scale-caption b{font-weight:500;color:var(--ink)}
+
+/* ---------- coda ---------- */
+.coda{position:relative;padding:clamp(5rem,10vw,9rem) 0 0;border-top:1px solid var(--line);overflow:hidden;background:radial-gradient(60% 35% at 50% 32%,rgba(18,38,44,.34),transparent 72%)}
+.coda::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 12%,rgba(238,239,234,.022) 12.1%,transparent 12.2%);pointer-events:none}
+.coda-head{display:flex;justify-content:space-between;gap:1rem;padding:0 var(--gutter);font:400 9px/1.3 var(--display);letter-spacing:.18em;color:var(--faint)}
+.coda-head b{font-weight:400;color:var(--ice)}
+.coda-center{position:relative;z-index:2;padding:clamp(2.3rem,6vw,5rem) var(--gutter) clamp(2.5rem,5vw,4rem);text-align:center}
+.coda-title{margin:0;font:400 clamp(3rem,7.5vw,8rem)/.96 var(--sans);letter-spacing:-.055em;color:var(--ink);text-wrap:balance}
+.coda-title small{display:block;margin-top:1rem;font:400 9px/1.3 var(--display);letter-spacing:.2em;color:var(--faint)}
+.coda-lead{max-width:34em;margin:1.5rem auto 0;font-size:clamp(.9rem,1.35vw,1.05rem);line-height:1.9;color:var(--muted);text-wrap:pretty}
+.coda-lead b{font-weight:500;color:var(--lichen)}
+.coda-ribbon{position:relative;z-index:2;padding:0 var(--gutter)}
+.ribbon-row{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.8rem 0}
+.ribbon-row+.ribbon-row{border-top:0}
+.ribbon-track{display:flex;width:max-content;gap:2.4rem;align-items:baseline;white-space:nowrap;animation:ribbon 38s linear infinite;font:400 10px/1 var(--display);letter-spacing:.16em;color:var(--faint)}
+.ribbon-track span{display:inline-flex;align-items:center;gap:2.4rem}
+.ribbon-track span::after{content:"—";color:var(--line);letter-spacing:-.1em}
+.ribbon-row.reverse .ribbon-track{animation-direction:reverse;animation-duration:47s;color:var(--muted)}
+.ribbon-track b{font-weight:400;color:var(--ice)}
+.ribbon-track em{font-style:normal;color:var(--lichen)}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+.coda-now{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:1.1rem;padding:clamp(2.4rem,5vw,4rem) var(--gutter);font:400 9px/1 var(--display);letter-spacing:.16em;color:var(--faint)}
+.coda-now .stem{width:1px;height:44px;background:linear-gradient(transparent,var(--lichen),transparent);animation:stemPulse 2.7s var(--ease) infinite}
+.coda-now b{font:400 clamp(2.2rem,4.5vw,4rem)/.8 var(--display);letter-spacing:-.06em;color:var(--ink)}
+.coda-now b em{font-style:normal;color:var(--lichen)}
+@keyframes stemPulse{0%,100%{opacity:.3;transform:scaleY(.65)}50%{opacity:1;transform:scaleY(1)}}
+.coda-note{position:relative;z-index:2;text-align:center;padding:0 var(--gutter) clamp(2.2rem,4vw,3.2rem);font-size:.78rem;line-height:1.8;color:var(--faint)}
+.coda-note b{font-weight:500;color:var(--muted)}
+
+/* ---------- background parallax ---------- */
+.backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.backdrop-orb{position:absolute;display:block;border-radius:50%;will-change:transform;transform:translate3d(0,var(--parallax-a,0px),0)}
+.orb-a{width:58vw;height:58vw;left:-18vw;top:-12vw;background:radial-gradient(circle at 50% 50%,rgba(172,214,228,.085),rgba(172,214,228,.018) 42%,transparent 68%)}
+.orb-b{width:46vw;height:46vw;right:-12vw;top:26%;background:radial-gradient(circle at 50% 50%,rgba(215,236,170,.055),rgba(215,236,170,.012) 44%,transparent 70%);transform:translate3d(0,var(--parallax-b,0px),0)}
+.backdrop-grid{position:absolute;inset:-14%;display:block;opacity:.5;background-image:repeating-linear-gradient(180deg,transparent 0 11.8%,rgba(238,239,234,.038) 12%,transparent 12.1%);transform:translate3d(0,var(--parallax-grid,0px),0);will-change:transform}
+@media (prefers-reduced-motion:reduce){
+  .backdrop-orb,.backdrop-grid{transform:none!important}
+}
+/* ---------- full-bleed image band ---------- */
+.image-band{position:relative;height:clamp(360px,58vw,720px);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.image-band img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;filter:saturate(.8) contrast(1.06) brightness(.72);transform:translate3d(0,var(--band-y,0px),0) scale(1.04);will-change:transform}
+.image-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.45),transparent 42%,rgba(8,9,11,.78));pointer-events:none}
+.band-caption{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(1.5rem,4vw,3rem);z-index:2;display:block}
+.band-caption .band-kicker{font:400 9px/1.3 var(--display);letter-spacing:.2em;color:var(--ice);text-shadow:0 1px 18px rgba(0,0,0,.95)}
+.band-caption p{margin:.8rem 0 0;max-width:22em;padding-left:1rem;border-left:1px solid var(--ice);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.55;color:var(--ink);text-wrap:pretty;text-shadow:0 2px 26px rgba(0,0,0,.98),0 0 1px rgba(0,0,0,.9)}
+.band-caption p small{display:block;margin-top:.45rem;font:400 8px/1.3 var(--display);letter-spacing:.13em;color:var(--faint)}
+@media (max-width:760px){.image-band{height:64vw;min-height:330px}.band-caption p{margin-top:1rem;padding-left:.8rem}}
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  .site-nav{gap:1.2rem}
+  .hero-rail,.hero-aside{display:none}
+  .cover-card{width:clamp(280px,52vw,620px)}
+  .strata-grid{grid-template-columns:1fr;gap:2.5rem}
+  .strata-side{position:relative;top:auto;grid-template-columns:52px 1fr;align-items:center}
+  .core{height:220px}
+  .strata-note{max-width:40em}
+  .spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec-card.is-feature{grid-column:span 7}
+.spec-card:nth-child(2){grid-column:span 5}
+.spec-card.is-feature .spec-thumb{aspect-ratio:16/10}
+  .day-grid{grid-template-columns:1fr;gap:3rem}
+  .clock-shell{margin:0 auto;max-width:500px}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .scale-stats{grid-template-columns:repeat(2,1fr)}
+  .coda-title{font-size:clamp(2.8rem,8vw,5rem)}
+}
+@media (max-width:760px){
+  .site-head{height:64px;gap:1rem}
+  .site-head.is-scrolled{height:56px}
+  .brand-copy em{display:none}
+  .site-nav{gap:.9rem}
+  .site-nav a{font-size:.68rem}
+  .head-meta{display:none}
+  .hero{min-height:calc(100svh - 64px);padding-top:1rem;gap:1rem;justify-content:flex-start}
+  .hero-top{display:none}
+  .hero-word .display{font-size:17vw;letter-spacing:-.065em}
+  .hero-word .cn{display:none}
+  .hero-stage{flex:0 0 auto;min-height:0;padding:.4rem 0 .8rem}
+  .cover-card{width:82vw;max-width:420px}
+  .cover-stage{height:clamp(210px,51vw,310px)}
+  .cover-arrow{width:36px;height:36px}
+  .cover-arrow.prev{left:-8px}.cover-arrow.next{right:-8px}
+  .cover-caption{flex-wrap:wrap;gap:.4rem}
+  .cover-caption-left{gap:.6rem;flex-wrap:wrap}
+  .cover-caption-left .en{display:none}
+  .cover-controls{gap:.5rem}
+  .thumb{width:48px;height:30px}
+  .cover-drag-hint{display:none}
+  .hero-foot{gap:1rem;margin-top:auto;padding-top:1rem}
+  .hero-foot .statement{font-size:.82rem}
+  .scroll-cue{display:none}
+  .section{scroll-margin-top:64px}
+  .section-head{grid-template-columns:1fr;gap:1.3rem}
+  .sec-index{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.7rem}
+  .sec-index span{display:none}
+  .sec-title{font-size:clamp(2.2rem,9.6vw,3.4rem)}
+  .sec-lead{font-size:1rem;line-height:1.8}
+  .strata-row{grid-template-columns:4.8em 1.2em 1fr;gap:.8rem}
+  .strata-row .row-age{font-size:8px}
+  .strata-row h3 span{display:block;margin:.3rem 0 0}
+  .strata-row p{font-size:.78rem}
+  .strata-side{grid-template-columns:34px 1fr;gap:1rem}
+  .core{height:190px;width:22px}
+  .core-seg span{left:28px}
+  .spec-grid{grid-template-columns:1fr}
+  .spec-card,.spec-card:nth-child(2),.spec-card.is-feature{grid-column:span 1}
+  .spec-card.is-feature .spec-thumb{aspect-ratio:3/2}
+  .spec-thumb{aspect-ratio:3/2}
+  .day-big{font-size:clamp(4rem,18vw,6rem)}
+  .day-facts{grid-template-columns:1fr 1fr;gap:.8rem}
+  .day-facts div:last-child{grid-column:1/-1}
+  .event-list{grid-template-columns:1fr}
+  .clock-center .clock-time{font-size:clamp(2rem,8vw,3rem)}
+  .clock-center .clock-event{font-size:.72rem}
+  .site-foot{flex-direction:column;align-items:flex-start;gap:1.2rem}
+  .site-foot .foot-meta{text-align:left}
+  .about-grid{grid-template-columns:1fr}
+  .coda-head,.coda-center,.coda-ribbon,.coda-now,.coda-note{padding-left:var(--gutter);padding-right:var(--gutter)}
+  .coda-ribbon{padding-left:0;padding-right:0}
+  .ribbon-track{font-size:9px;gap:1.5rem}
+  .intro-inner{width:84vw}
+  .intro-skip{right:0;bottom:-3.5rem}
+  .scale-stat{min-height:8rem;padding:1rem}
+  .scale-ruler{height:74px}
+  .lightbox{padding:3rem 1rem}
+  .lightbox .lb-close{right:1rem;top:1rem}
+}
+@media (max-width:520px){
+  .site-nav{gap:.65rem}
+  .site-nav a{font-size:.6rem;letter-spacing:.04em}
+  .cover-card .cover-inside{left:.9rem;right:.9rem;bottom:.75rem}
+  .cover-card .cover-inside b{font-size:.64rem}
+  .cover-card .cover-inside span{font-size:8px}
+  .cover-caption-left h2{font-size:1rem}
+  .section{padding-top:4.2rem;padding-bottom:4.2rem}
+  .strata-row{grid-template-columns:4.2em 1em 1fr;gap:.6rem}
+  .scale-stats{grid-template-columns:1fr}
+  .scale-stat{min-height:0;gap:.6rem}
+  .coda-now{flex-wrap:wrap;gap:.7rem}
+  .coda-title{font-size:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+  .cursor{display:none}
+}
+</style>
+<noscript><style>#intro{display:none!important}</style></noscript>
+</head>
+<body>
+<canvas id="aurora" aria-hidden="true"></canvas>
+<div class="backdrop" aria-hidden="true">
+  <i class="backdrop-orb orb-a"></i>
+  <i class="backdrop-orb orb-b"></i>
+  <i class="backdrop-grid"></i>
+</div>
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="深时档案开场">
+  <div class="intro-inner">
+    <div class="intro-top"><span>DEEP TIME ARCHIVE</span><span>4.54 GA / 24 H</span></div>
+    <div class="intro-word" aria-hidden="true"><span><i>DEEP</i></span><span><i>TIME</i></span></div>
+    <p class="intro-sub">把 46 亿年，压缩成一天。</p>
+    <div class="intro-meter" aria-hidden="true"><i id="introBar"></i></div>
+    <div class="intro-bottom"><span>OPENING THE ARCHIVE</span><span><b id="introCount">0000</b> GA</span></div>
+    <button class="intro-skip" id="introSkip" type="button">跳过 / ENTER</button>
+  </div>
+</div>
+
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#home" aria-label="深时档案首页">
+    <span class="brand-mark">DT</span>
+    <span class="brand-copy"><b>深时档案</b><em>DEEP TIME ARCHIVE</em></span>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#home">档案</a>
+    <a href="#strata">地层</a>
+    <a href="#scale">尺度</a>
+    <a href="#specimens">馆藏</a>
+    <a href="#day">一天</a>
+    <a href="#about">说明</a>
+  </nav>
+  <div class="head-meta"><span class="dot" aria-hidden="true"></span><span>VOL. 01</span><span>2026</span></div>
+</header>
+
+<main class="page">
+  <!-- ================= HOME ================= -->
+  <section class="hero" id="home">
+    <div class="hero-top wrap">
+      <div class="hero-issue"><b>A VISUAL ARCHIVE OF DEEP TIME</b><span>46 亿年 / 压缩成一天</span></div>
+      <div class="hero-issue" style="text-align:right"><span>ARCHIVE NO. 0001</span><span>38.5°N / 117.2°E</span></div>
+    </div>
+
+    <h1 class="hero-word wrap">
+      <span class="display">DEEP TIME</span>
+      <span class="cn">深时档案</span>
+    </h1>
+
+    <div class="hero-rail" aria-hidden="true">
+      <span class="rail-label">INDEX</span>
+      <span class="rail-item"><span class="rail-num">00</span><b>全部</b></span>
+      <span class="rail-item"><span class="rail-num">01</span><b>地层</b></span>
+      <span class="rail-item"><span class="rail-num">02</span><b>尺度</b></span>
+      <span class="rail-item"><span class="rail-num">03</span><b>馆藏</b></span>
+      <span class="rail-item"><span class="rail-num">04</span><b>一天</b></span>
+    </div>
+    <div class="hero-aside" aria-hidden="true"><span>DEEP TIME / 24 H</span><span>—</span><b>4.54 Ga</b></div>
+
+    <div class="hero-stage wrap">
+      <div class="cover-flow" id="coverFlow" aria-roledescription="carousel" aria-label="深时封面流">
+        <button class="cover-arrow prev" id="coverPrev" type="button" aria-label="上一张">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="cover-arrow next" id="coverNext" type="button" aria-label="下一张">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="cover-stage" id="coverStage" aria-live="polite">
+          <!-- JS renders six plates here -->
+        </div>
+        <div class="cover-caption">
+          <div class="cover-caption-left">
+            <span class="cat" id="coverCat">01 / HADEAN</span>
+            <h2 id="coverTitle">熔岩原</h2>
+            <span class="en" id="coverEn">THE FIRST LAND</span>
+          </div>
+          <span class="cover-count" id="coverCount">01 / 06</span>
+        </div>
+        <div class="cover-controls">
+          <div class="cover-thumbs" id="coverThumbs" aria-label="封面缩略图"></div>
+          <span class="cover-drag-hint">DRAG TO SHIFT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot wrap">
+      <p class="statement">如果把地球 46 亿年压缩成一天，<b>人类只在最后 6 秒出现</b>。这份档案不按年份排列，它按“人站在哪里”排列。</p>
+      <span class="scroll-cue">SCROLL TO ENTER</span>
+    </div>
+  </section>
+
+  <!-- ================= STRATA ================= -->
+  <section class="section" id="strata">
+    <div class="section-head wrap reveal">
+      <div class="sec-index"><b>02 / STRATA</b><span>时间不是一条线，<br>是一叠可以触摸的层。</span></div>
+      <div>
+        <h2 class="sec-title">地层，<br>是时间的书页。<small>THE STRATA / 4.6 Ga — 0</small></h2>
+        <p class="sec-lead">往下读，越深越早。每一层都压着一段气候、一次灭绝、一次缓慢的胜利。这里只选六个断面，作为进入深时的索引。</p>
+      </div>
+    </div>
+
+    <div class="strata-grid wrap">
+      <aside class="strata-side" aria-label="地层读数">
+        <div class="core" aria-hidden="true">
+          <div class="core-seg" data-core="5" style="background:linear-gradient(180deg,#2b3b3a,#101a1a)"><span>人类世</span></div>
+          <div class="core-seg" data-core="4" style="background:linear-gradient(180deg,#59634d,#20251b)"><span>新生代</span></div>
+          <div class="core-seg" data-core="3" style="background:linear-gradient(180deg,#8b6a47,#2a2118)"><span>中生代</span></div>
+          <div class="core-seg" data-core="2" style="background:linear-gradient(180deg,#546b5a,#1d2a22)"><span>古生代</span></div>
+          <div class="core-seg" data-core="1" style="background:linear-gradient(180deg,#3f6170,#15232a)"><span>元古宙</span></div>
+          <div class="core-seg is-active" data-core="0" style="background:linear-gradient(180deg,#a07a56,#241a13)"><span>冥古宙</span></div>
+        </div>
+        <div class="strata-readout">
+          <div class="kicker">ACTIVE LAYER</div>
+          <div class="strata-age"><span id="strataAge">4.54</span><small id="strataUnit">Ga</small></div>
+          <div class="strata-name"><span id="strataName">冥古宙</span><span id="strataEn">HADEAN</span></div>
+          <p class="strata-note" id="strataNote">地球刚成形，地表仍是熔岩。没有岩石记录，只有锆石替它作证。</p>
+        </div>
+      </aside>
+
+      <div class="strata-list" id="strataList">
+        <article class="strata-row" data-core="0" data-age="4.54" data-name="冥古宙" data-en="HADEAN" data-note="地球刚成形，地表仍是熔岩。没有岩石记录，只有锆石替它作证。" tabindex="0">
+          <div class="row-age">4.6 – 4.0 Ga</div><div class="row-mark" aria-hidden="true"></div>
+          <div><h3>熔岩原<span>HADEAN</span></h3><p>太阳系刚刚安静下来。地球被撞击、熔融、再冷却，第一块大陆还没有名字。我们今天能摸到的最早证据，是一粒比尘埃还小的锆石。</p></div>
+        </article>
+        <article class="strata-row" data-core="1" data-age="3.8" data-name="太古宙" data-en="ARCHEAN" data-note="海洋冷却，叠层石把阳光写成层。最早的生命开始改变化学。" tabindex="0">
+          <div class="row-age">4.0 – 2.5 Ga</div><div class="row-mark" aria-hidden="true"></div>
+          <div><h3>叠层石<span>ARCHEAN</span></h3><p>海水冷却，微生物在浅滩上叠出层状岩石。它们不声不响地改写了大气；氧还没有成为主角，但生命已经学会把阳光存进身体。</p></div>
+        </article>
+        <article class="strata-row" data-core="2" data-age="2.5" data-name="元古宙" data-en="PROTEROZOIC" data-note="氧气把铁锈成条带，雪球地球两次把海洋封存。" tabindex="0">
+          <div class="row-age">2.5 – 0.541 Ga</div><div class="row-mark" aria-hidden="true"></div>
+          <div><h3>条带状铁建造<span>PROTEROZOIC</span></h3><p>氧气进入海洋，把溶解的铁锈成红色条带。随后是两次“雪球地球”：冰川一直推到赤道，生命在冰下等待下一次春天。</p></div>
+        </article>
+        <article class="strata-row" data-core="3" data-age="0.541" data-name="古生代" data-en="PALEOZOIC" data-note="森林第一次站上陆地，把碳压进石炭纪的黑色岩层。" tabindex="0">
+          <div class="row-age">541 – 252 Ma</div><div class="row-mark" aria-hidden="true"></div>
+          <div><h3>石炭纪雨林<span>PALEOZOIC</span></h3><p>植物登上陆地，森林把二氧化碳变成木头，再倒进沼泽。那些没有腐烂的树，后来成为煤；石炭纪的黑，是光合作用的遗迹。</p></div>
+        </article>
+        <article class="strata-row" data-core="4" data-age="0.252" data-name="中生代" data-en="MESOZOIC" data-note="恐龙走过泛大陆，菊石在海底写下螺旋。" tabindex="0">
+          <div class="row-age">252 – 66 Ma</div><div class="row-mark" aria-hidden="true"></div>
+          <div><h3>菊石与泛大陆<span>MESOZOIC</span></h3><p>泛大陆裂开，恐龙走过潮湿的蕨类平原。菊石在海底把壳一圈圈长大，像一枚缓慢的时钟；直到小行星在白垩纪末按下停止键。</p></div>
+        </article>
+        <article class="strata-row" data-core="5" data-age="0.0003" data-name="人类世" data-en="ANTHROPOCENE" data-note="冰芯封住空气，人类在最后一秒读到它。" tabindex="0">
+          <div class="row-age">66 Ma — now</div><div class="row-mark" aria-hidden="true"></div>
+          <div><h3>冰芯与城市<span>ANTHROPOCENE</span></h3><p>冰芯把古代空气封进气泡，城市把混凝土、沥青和烟尘压成新的地层。人类第一次成为可以在地层里被读到的力量——而我们的全部历史，只占最后几秒。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCALE ================= -->
+  <section class="section" id="scale">
+    <div class="section-head wrap reveal">
+      <div class="sec-index"><b>03 / SCALE</b><span>不是所有尺度都<br>适合用“年”来感受。<br>有些要用公里。</span></div>
+      <div>
+        <h2 class="sec-title">尺度，<br>是另一种深渊。<small>IF EARTH WERE A 4.54 KM RULER</small></h2>
+        <p class="sec-lead">把地球 46 亿年按 <b>1 米 = 100 万年</b> 缩放，整部地球史是一把 4.54 公里长的尺子。人类全部历史，只有 30 厘米；文明，只有 1 厘米；工业革命，只有 0.25 毫米。</p>
+      </div>
+    </div>
+
+    <div class="scale-board wrap reveal">
+      <div class="scale-meta"><span>1 M = 1 MA</span><span><b>4.54 KM</b> / 4.54 GA</span></div>
+      <div class="scale-ruler" aria-hidden="true">
+        <span class="scale-now">YOU ARE HERE</span>
+        <i class="scale-humans"></i>
+      </div>
+      <div class="scale-end-labels"><span>0</span><span>2.27 km / 2.27 Ga</span><span>4.54 km / NOW</span></div>
+      <div class="scale-stats">
+        <div class="scale-stat"><b>4.54<em>km</em></b><span>地球的年龄<br><small>4.54 Ga</small></span></div>
+        <div class="scale-stat"><b>30<em>cm</em></b><span>人类全部历史<br><small>300 ka / 0.3 m</small></span></div>
+        <div class="scale-stat"><b>1<em>cm</em></b><span>文明的时间<br><small>10 ka / 0.01 m</small></span></div>
+        <div class="scale-stat"><b>0.25<em>mm</em></b><span>工业革命至今<br><small>250 y / 0.00025 m</small></span></div>
+      </div>
+      <p class="scale-caption"><b>尺度不是让我们变小，而是让选择变重。</b>在 4.54 公里的尺子上，人类只占最后一小段；但也是这一小段，第一次意识到自己正在改变整条尺子的刻度。深时不是“很久以前”，它是我们此刻站立的厚度。</p>
+    </div>
+  </section>
+
+  <!-- ================= ARCHIVE SLICE ================= -->
+  <section class="image-band" id="slice" aria-label="地层切片">
+    <img src="assets/images/canyon.jpg" alt="月光下被切开的褶皱地层峡谷，黑色、锈红与冷蓝矿物条带" loading="lazy">
+    <div class="band-caption">
+      <span class="band-kicker">ARCHIVE SLICE / 02.5</span>
+      <p>一层岩，是一段时间的横截面。<small>FOLDED STRATA / NIGHT SURVEY</small></p>
+    </div>
+  </section>
+
+  <!-- ================= SPECIMENS ================= -->
+  <section class="section" id="specimens">
+    <div class="section-head wrap reveal">
+      <div class="sec-index"><b>04 / SPECIMENS</b><span>八件视觉标本。<br>不是科学摄影，<br>是对深时的重演。</span></div>
+      <div>
+        <h2 class="sec-title">馆藏，<br>是看得见的年代。<small>THE COLLECTION / 8 PLATES</small></h2>
+        <p class="sec-lead">每一件标本都对应一个不可逆的时刻。它们被放在黑底上，像放在博物馆的灯下；但真正的展品不是石头，是你意识到自己只站在最后一层。</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="filter-row" role="group" aria-label="按年代筛选馆藏">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" type="button" data-filter="proterozoic" aria-pressed="false">元古宙</button>
+        <button class="filter-btn" type="button" data-filter="paleozoic" aria-pressed="false">古生代</button>
+        <button class="filter-btn" type="button" data-filter="cenozoic" aria-pressed="false">新生代</button>
+        <span class="filter-count" id="filterCount">08 / 08</span>
+      </div>
+
+      <div class="spec-grid" id="specGrid">
+        <figure class="spec-card is-feature" data-cat="proterozoic">
+          <button class="spec-thumb" type="button" data-index="0" aria-label="放大：埃迪卡拉生物群，EDIACARAN">
+            <img src="assets/images/ediacaran.jpg" alt="埃迪卡拉纪海底的叶状软躯体生物，冷矿物质光" loading="lazy">
+            <span class="spec-no">PLATE 01</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>埃迪卡拉生物群</h3><p>EDIACARAN / 635–541 Ma</p></span><span class="spec-age">FIRST ANIMALS</span></span>
+          </button>
+        </figure>
+
+        <figure class="spec-card " data-cat="paleozoic">
+          <button class="spec-thumb" type="button" data-index="1" aria-label="放大：三叶虫，ORDOVICIAN">
+            <img src="assets/images/trilobite.jpg" alt="黑色页岩中的三叶虫化石，复眼与矿物脉络" loading="lazy">
+            <span class="spec-no">PLATE 02</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>三叶虫</h3><p>ORDOVICIAN / 485–444 Ma</p></span><span class="spec-age">COMPOUND EYES</span></span>
+          </button>
+        </figure>
+
+        <figure class="spec-card " data-cat="paleozoic">
+          <button class="spec-thumb" type="button" data-index="2" aria-label="放大：盾皮鱼，DEVONIAN">
+            <img src="assets/images/devonian.jpg" alt="泥盆纪甲胄鱼在深冷海水中，蓝色生物光" loading="lazy">
+            <span class="spec-no">PLATE 03</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>盾皮鱼</h3><p>DEVONIAN / 419–359 Ma</p></span><span class="spec-age">ARMOURED</span></span>
+          </button>
+        </figure>
+
+        <figure class="spec-card " data-cat="paleozoic">
+          <button class="spec-thumb" type="button" data-index="3" aria-label="放大：煤层，CARBONIFEROUS">
+            <img src="assets/images/coal.jpg" alt="石炭纪煤层中的蕨类化石与黄铁矿脉" loading="lazy">
+            <span class="spec-no">PLATE 04</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>煤层</h3><p>CARBONIFEROUS / 359–299 Ma</p></span><span class="spec-age">THE COAL SEAM</span></span>
+          </button>
+        </figure>
+
+        <figure class="spec-card " data-cat="cenozoic">
+          <button class="spec-thumb" type="button" data-index="4" aria-label="放大：猛犸象，PLEISTOCENE">
+            <img src="assets/images/mammoth.jpg" alt="冰河期暴风雪中的猛犸象，远处冰崖" loading="lazy">
+            <span class="spec-no">PLATE 05</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>猛犸象</h3><p>PLEISTOCENE / 2.6 Ma–11.7 ka</p></span><span class="spec-age">ICE AGE</span></span>
+          </button>
+        </figure>
+
+        <figure class="spec-card " data-cat="cenozoic">
+          <button class="spec-thumb" type="button" data-index="5" aria-label="放大：泥炭层，HOLOCENE">
+            <img src="assets/images/peat.jpg" alt="深色泥炭层与古老树根，琥珀色沼泽水" loading="lazy">
+            <span class="spec-no">PLATE 06</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>泥炭层</h3><p>HOLOCENE / 11.7 ka–now</p></span><span class="spec-age">THE BOG</span></span>
+          </button>
+        </figure>
+
+        <figure class="spec-card " data-cat="cenozoic">
+          <button class="spec-thumb" type="button" data-index="6" aria-label="放大：冰芯，CENOZOIC">
+            <img src="assets/images/ice.jpg" alt="半透明蓝色冰芯截面，封存气泡与沉积条带" loading="lazy">
+            <span class="spec-no">PLATE 07</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>冰芯</h3><p>CENOZOIC / 66 Ma–now</p></span><span class="spec-age">TRAPPED AIR</span></span>
+          </button>
+        </figure>
+
+        <figure class="spec-card " data-cat="proterozoic">
+          <button class="spec-thumb" type="button" data-index="7" aria-label="放大：条带状铁建造，PROTEROZOIC">
+            <img src="assets/images/iron.jpg" alt="褶皱的条带状铁建造，锈红与浅蓝矿物条带" loading="lazy">
+            <span class="spec-no">PLATE 08</span>
+            <svg class="spec-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="spec-caption"><span><h3>条带状铁建造</h3><p>PROTEROZOIC / 2.5 Ga</p></span><span class="spec-age">THE RUST</span></span>
+          </button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ONE DAY ================= -->
+  <section class="section" id="day">
+    <div class="section-head wrap reveal">
+      <div class="sec-index"><b>05 / ONE DAY</b><span>把 46 亿年压缩成<br>24 小时，再问：<br>我们在几点？</span></div>
+      <div>
+        <h2 class="sec-title">一天，<br>是深时的单位。<small>THE 24-HOUR SCALE</small></h2>
+      </div>
+    </div>
+
+    <div class="day-grid wrap">
+      <div class="day-copy reveal">
+        <div class="kicker">IF EARTH WERE A DAY</div>
+        <div class="day-big"><span id="dayReadout">24:00</span><small>H</small></div>
+        <p>如果把地球 4.54 Ga 的历史压成一天：生命在凌晨三点后出现，氧气在中午改变大气，寒武纪在晚上九点才开始；而人类，只在最后几秒登上舞台。</p>
+        <div class="day-facts">
+          <div><b>1 s</b><span>约等于 5.25 万年</span></div>
+          <div><b>03:54</b><span>最早生命出现</span></div>
+          <div><b>23:59:54</b><span>智人出现</span></div>
+        </div>
+        <p class="clock-caption">拖动表盘或时间轴，查看这一天的刻度。所有年代采用国际地层委员会（ICS）公开年表与 NASA 地球年龄数据，四舍五入到可读精度。</p>
+      </div>
+
+      <div class="clock-shell reveal delay-1">
+        <div class="clock-dial">
+          <svg viewBox="0 0 540 540" role="img" aria-label="深时 24 小时表盘">
+            <circle cx="270" cy="270" r="232" class="rail-soft"/>
+            <circle cx="270" cy="270" r="214" class="rail"/>
+            <circle id="clockArc" cx="270" cy="270" r="214" class="arc" stroke-dasharray="1344.6" stroke-dashoffset="0" transform="rotate(-90 270 270)"/>
+            <g id="clockTicks"></g>
+            <g id="clockDots"></g>
+          </svg>
+          <div class="clock-center">
+            <div class="clock-time"><span id="clockTime">24:00</span><small>ONE DAY / 24 H</small></div>
+            <div class="clock-event" id="clockEvent">现在</div>
+            <div class="clock-age" id="clockAge">THE PRESENT</div>
+          </div>
+        </div>
+        <div class="clock-controls">
+          <input class="clock-range" id="dayRange" type="range" min="0" max="24" value="24" step="0.0001" aria-label="拖动改变深时一天中的时间">
+        </div>
+        <div class="clock-scale"><span>00:00 · EARTH</span><span>12:00</span><span>24:00 · NOW</span></div>
+        <ul class="event-list" id="eventList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="section-head wrap reveal">
+      <div class="sec-index"><b>06 / COLOPHON</b><span>一份关于尺度的视觉笔记。<br>不是地质学教材，<br>也不是标本目录。</span></div>
+      <div>
+        <h2 class="sec-title">我们不是<br>时间的旁观者。<small>ABOUT THE ARCHIVE</small></h2>
+        <p class="about-lead">我们习惯用“年”理解历史，却很少用“亿年”理解自己。深时档案想做的，不是把知识再讲一遍，而是让你在关掉页面之后，仍然记得自己站在哪一层。</p>
+      </div>
+    </div>
+
+    <div class="about-grid wrap">
+      <div class="reveal">
+        <div class="about-body">
+          <p>这是一组关于时间尺度的视觉档案：以地球 4.54 Ga 的年龄为底，抽取六个地层断面、六张时代封面、八件馆藏和一条 24 小时刻度，试着把“深时”从抽象数字变成可以观看、拖动和停留的东西。</p>
+          <p>页面里的“标本”不是科学摄影，而是用 AI 生成的视觉重演：熔岩、叠层石、雪球地球、埃迪卡拉生物群、三叶虫、盾皮鱼、煤层、猛犸象、泥炭、冰芯与条带状铁建造。它们对应真实的地质过程，但画面经过艺术化处理，不应作为科研图像使用。</p>
+          <p>时间与数据以国际地层委员会（ICS）公开年表、NASA 地球事实与 USGS 地质资料为基础；所有年代与换算均为近似值。网站无后端、无追踪、无外部字体请求，所有资源本地加载。</p>
+          <p>深时不是让人渺小的知识，而是一种把当下放回正确尺度的能力。我们无法亲历 46 亿年，但可以决定下一层地层里留下什么。</p>
+          <p>设计、开发与文字：康健慧。2026。</p>
+        </div>
+      </div>
+      <div class="reveal delay-1">
+        <div class="credits" aria-label="制作说明与来源">
+          <div class="credit-row"><span>TYPE</span><div>Outfit / Manrope，自托管；中文回退 Microsoft YaHei / PingFang SC。</div></div>
+          <div class="credit-row"><span>MOTION</span><div>WebGL1 极光、CSS 3D 封面流、原生 Canvas/SVG 表盘；无第三方运行时依赖。</div></div>
+          <div class="credit-row"><span>DATA</span><div><a href="https://stratigraphy.org/chart" target="_blank" rel="noopener">International Commission on Stratigraphy</a> · <a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">NASA Earth Facts</a> · <a href="https://www.usgs.gov/" target="_blank" rel="noopener">USGS</a></div></div>
+          <div class="credit-row"><span>IMAGES</span><div>视觉标本由 DashScope / Qwen-Image 生成；用于本项目的艺术化重演，非科学摄影。</div></div>
+          <div class="credit-row"><span>NOTE</span><div>页面在本地 file:// 下可打开；WebGL 不可用时背景退化为静态渐变，图片与全部文字仍可阅读。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CODA ================= -->
+  <section class="coda" id="coda">
+    <div class="coda-head"><span><b>07 / CODA</b> · THE NEXT LAYER</span><span>4.54 GA → NOW</span></div>
+    <div class="coda-center">
+      <h2 class="coda-title">我们不是<br>深时的旁观者。<small>WE ARE THE NEXT LAYER</small></h2>
+      <p class="coda-lead">地层不会记住口号，只会记住沉积下来的行为。我们今天烧掉的、留下的、修复的，都会在很久以后变成某一层薄薄的岩。<b>深时不是远方，它是我们正在写下的当下。</b></p>
+    </div>
+    <div class="coda-ribbon" aria-hidden="true">
+      <div class="ribbon-row"><div class="ribbon-track">
+        <span><b>4.54</b> Ga</span><span>4.0</span><span>2.5</span><span>0.541</span><span>0.252</span><span>0.066</span><span>0.0003</span><span><em>NOW</em></span>
+        <span><b>4.54</b> Ga</span><span>4.0</span><span>2.5</span><span>0.541</span><span>0.252</span><span>0.066</span><span>0.0003</span><span><em>NOW</em></span>
+      </div></div>
+      <div class="ribbon-row reverse"><div class="ribbon-track">
+        <span>HADEAN</span><span>ARCHEAN</span><span>PROTEROZOIC</span><span>PALEOZOIC</span><span>MESOZOIC</span><span>CENOZOIC</span><span>ANTHROPOCENE</span><span><em>NEXT</em></span>
+        <span>HADEAN</span><span>ARCHEAN</span><span>PROTEROZOIC</span><span>PALEOZOIC</span><span>MESOZOIC</span><span>CENOZOIC</span><span>ANTHROPOCENE</span><span><em>NEXT</em></span>
+      </div></div>
+    </div>
+    <div class="coda-now"><span class="stem" aria-hidden="true"></span><span>YOU ARE HERE</span><b>N<em>O</em>W</b><span>2026.11.30</span></div>
+    <p class="coda-note"><b>给未来的一层：</b>愿它读到的不只是温度、塑料和灰烬，也读到一次及时的转向。</p>
+  </section>
+
+  <footer class="site-foot">
+    <div class="foot-brand">DEEP TIME</div>
+    <div class="foot-meta">A VISUAL ARCHIVE / 4.54 Ga → 24 H<br>DESIGNED &amp; BUILT BY 康健慧 · 2026</div>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+  <button class="lb-close" id="lightboxClose" type="button" aria-label="关闭大图">
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </button>
+  <figure>
+    <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+    <figcaption><span><b id="lightboxTitle"></b> <span id="lightboxMeta"></span></span><span id="lightboxIndex"></span></figcaption>
+  </figure>
+</div>
+
+<noscript>
+  <div style="padding:2rem var(--gutter);border-top:1px solid var(--line);color:var(--muted);font-size:.85rem">
+    这个页面用 JavaScript 驱动 3D 封面流、深时表盘和馆藏筛选。未启用 JavaScript 时，标题、地层、全部文字与静态图片仍可阅读；启用后可获得完整交互。
+  </div>
+</noscript>
+
+<script>
+  (function(){
+    "use strict";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = (s, root) => (root || document).querySelector(s);
+    const $$ = (s, root) => Array.from((root || document).querySelectorAll(s));
+    const pad = n => String(n).padStart(2, "0");
+
+    /* =========================================================
+       AURORA / WebGL1 full-screen triangle
+       Low-res, frame-budgeted, no Three.js, no CDN.
+       ========================================================= */
+    let aurora = { setScroll(){}, setPointer(){}, setPaused(){}, destroy(){} };
+    (function initAurora(){
+      const canvas = $("#aurora");
+      if (!canvas) return;
+      let gl;
+      try{
+        gl = canvas.getContext("webgl", {alpha:true, antialias:false, depth:false, stencil:false, powerPreference:"low-power"})
+          || canvas.getContext("experimental-webgl", {alpha:true, antialias:false, depth:false, stencil:false});
+      }catch(e){ gl = null; }
+      if (!gl){ canvas.style.display = "none"; return; }
+
+      const vert = "attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }";
+      const frag = [
+        "precision highp float;",
+        "uniform vec2 u_res; uniform float u_time; uniform float u_scroll; uniform vec2 u_mouse;",
+        "mat2 spin(float a){ float s=sin(a), c=cos(a); return mat2(c,-s,s,c); }",
+        "float fibers(vec3 p){ vec3 q = sin(p) * cos(p.zxy); return abs(q.x*q.y + q.z*0.5); }",
+        "void main(){",
+        "  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / u_res.y;",
+        "  vec3 p = vec3(uv*1.85 + u_mouse*0.06, u_time*0.07 + u_scroll*0.75);",
+        "  vec3 tint = vec3(0.0); float amp = 0.62;",
+        "  for(int i=0;i<4;i++){",
+        "    float fi = float(i);",
+        "    p.xy = spin(fi*1.15 + u_time*0.013) * p.xy;",
+        "    p.yz = spin(fi*0.85 - u_mouse.x*0.18) * p.yz;",
+        "    p += sin(p.zxy*1.25 - u_time*0.14) * amp;",
+        "    float n = fibers(p);",
+        "    vec3 c = vec3(0.10 + 0.35*sin(p.z*1.15 + 0.9), 0.18 + 0.45*sin(p.x*1.55 + 2.6), 0.42 + 0.55*sin(p.y*1.05 + 4.4));",
+        "    tint += c * n * amp; p *= 1.45; amp *= 0.58;",
+        "  }",
+        "  vec3 col = pow(max(tint*0.58, 0.0), vec3(1.15));",
+        "  col += 0.10 * pow(max(sin(col.b*7.0 + u_time*0.8), 0.0), 4.0);",
+        "  col *= 1.0 - smoothstep(0.18, 1.45, length(uv));",
+        "  vec2 sc = 2.0*gl_FragCoord.xy/u_res - 1.0;",
+        "  float rim = smoothstep(0.34, 1.28, dot(sc, sc));",
+        "  float luma = dot(col, vec3(0.299,0.587,0.114));",
+        "  vec3 base = vec3(0.016,0.020,0.027) + luma*0.40;",
+        "  gl_FragColor = vec4(mix(col, base, 0.86*rim), 1.0);",
+        "}"
+      ].join("\n");
+
+      function compile(type, src){
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src); gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){ gl.deleteShader(sh); return null; }
+        return sh;
+      }
+      const vs = compile(gl.VERTEX_SHADER, vert);
+      const fs = compile(gl.FRAGMENT_SHADER, frag);
+      if (!vs || !fs){ canvas.style.display = "none"; return; }
+      const program = gl.createProgram();
+      gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)){ canvas.style.display = "none"; return; }
+      gl.useProgram(program);
+
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(program, "a_pos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const U = {
+        res: gl.getUniformLocation(program, "u_res"),
+        time: gl.getUniformLocation(program, "u_time"),
+        scroll: gl.getUniformLocation(program, "u_scroll"),
+        mouse: gl.getUniformLocation(program, "u_mouse")
+      };
+
+      let targetScroll = 0, scroll = 0, px = 0, py = 0, tx = 0, ty = 0;
+      let lastFrame = performance.now(), lastTime = lastFrame, lastDraw = 0;
+      let shaderTime = 0, raf = 0, visible = true, paused = false, boostUntil = 0;
+
+      function resize(){
+        const w = Math.max(1, window.innerWidth);
+        const h = Math.max(1, window.innerHeight);
+        const target = w < 760 ? 64000 : 144000;
+        const scale = Math.min(1, Math.sqrt(target / (w * h)));
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        if (reduceMotion) drawStatic();
+        else { lastDraw = 0; resume(); }
+      }
+
+      function drawStatic(){
+        if (!gl) return;
+        scroll = targetScroll;
+        gl.uniform2f(U.res, canvas.width, canvas.height);
+        gl.uniform1f(U.time, 7.0);
+        gl.uniform1f(U.scroll, 0.2);
+        gl.uniform2f(U.mouse, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      function frame(now){
+        if (!gl || !visible || paused || document.hidden){ raf = 0; return; }
+        const interval = now < boostUntil ? 24 : 42;
+        if (now - lastDraw < interval){
+          raf = requestAnimationFrame(frame);
+          return;
+        }
+        const dt = Math.min(160, now - lastTime);
+        lastTime = now;
+        lastDraw = now;
+        shaderTime += dt * 0.001;
+        if (shaderTime > 100000) shaderTime %= 100000;
+        const s = 1 - Math.exp(-dt / 320);
+        const m = 1 - Math.exp(-dt / 410);
+        scroll += (targetScroll - scroll) * s;
+        px += (tx - px) * m;
+        py += (ty - py) * m;
+        gl.uniform2f(U.res, canvas.width, canvas.height);
+        gl.uniform1f(U.time, shaderTime);
+        gl.uniform1f(U.scroll, scroll);
+        gl.uniform2f(U.mouse, px, py);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        raf = requestAnimationFrame(frame);
+      }
+
+      function resume(){
+        if (reduceMotion || raf || !visible || paused || document.hidden) return;
+        lastFrame = performance.now();
+        lastTime = lastFrame;
+        lastDraw = 0;
+        raf = requestAnimationFrame(frame);
+      }
+
+      function pointer(e){
+        tx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        ty = -((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
+        boostUntil = performance.now() + 180;
+        resume();
+      }
+      function onScroll(){
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        targetScroll = Math.min(1, window.scrollY / max);
+        boostUntil = performance.now() + 180;
+        resume();
+      }
+      function visibility(){
+        visible = !document.hidden;
+        if (!visible){
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
+        } else {
+          lastFrame = performance.now();
+          lastTime = lastFrame;
+          lastDraw = 0;
+          resume();
+        }
+      }
+      function contextLost(e){
+        e.preventDefault();
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        canvas.style.display = "none";
+      }
+      window.addEventListener("resize", resize);
+      window.addEventListener("scroll", onScroll, {passive:true});
+      document.addEventListener("visibilitychange", visibility);
+      document.addEventListener("pointermove", pointer, {passive:true});
+      canvas.addEventListener("webglcontextlost", contextLost);
+      resize();
+      if (reduceMotion) drawStatic();
+      else resume();
+
+      aurora = {
+        setScroll(v){ targetScroll = v; boostUntil = performance.now() + 180; resume(); },
+        setPointer(nx, ny){ tx = nx; ty = ny; boostUntil = performance.now() + 180; resume(); },
+        setPaused(v){
+          paused = v;
+          if (v && raf){ cancelAnimationFrame(raf); raf = 0; }
+          else if (!v) { lastFrame = lastTime = performance.now(); lastDraw = 0; resume(); }
+        },
+        destroy(){
+          if (raf) cancelAnimationFrame(raf);
+          window.removeEventListener("resize", resize);
+          window.removeEventListener("scroll", onScroll);
+          document.removeEventListener("visibilitychange", visibility);
+          document.removeEventListener("pointermove", pointer);
+        }
+      };
+    })();
+
+    /* =========================================================
+       DATA
+       ========================================================= */
+    const COVERS = [
+      {src:"assets/images/hadean.jpg", cat:"01 / HADEAN", title:"熔岩原", en:"THE FIRST LAND", age:"4.54 – 4.0 Ga", alt:"黑色玄武岩与橙红熔岩裂隙的深时视觉标本"},
+      {src:"assets/images/archean.jpg", cat:"02 / ARCHEAN", title:"叠层石", en:"FIRST LIFE", age:"4.0 – 2.5 Ga", alt:"暗色海面上层状叠层石群的深时视觉标本"},
+      {src:"assets/images/proterozoic.jpg", cat:"03 / PROTEROZOIC", title:"雪球地球", en:"DEEP FREEZE", age:"2.5 – 0.541 Ga", alt:"蓝白色冰川与深色岩带的深时视觉标本"},
+      {src:"assets/images/paleozoic.jpg", cat:"04 / PALEOZOIC", title:"石炭纪雨林", en:"THE COAL FOREST", age:"541 – 252 Ma", alt:"石炭纪沼泽森林与巨大蕨类的深时视觉标本"},
+      {src:"assets/images/mesozoic.jpg", cat:"05 / MESOZOIC", title:"菊石", en:"A SLOW CLOCK", age:"252 – 66 Ma", alt:"黑色页岩中的菊石化石的深时视觉标本"},
+      {src:"assets/images/anthropocene.jpg", cat:"06 / ANTHROPOCENE", title:"城市岩芯", en:"NEW STRATUM", age:"now", alt:"混凝土、沥青、砖、灰烬与土壤组成的人造岩芯"}
+    ];
+
+    const EVENTS = [
+      {t:0, name:"地球形成", age:"4.54 Ga", desc:"熔融的地球在撞击中成形。"},
+      {t:(4.54-3.8)/4.54*24, name:"最早生命", age:"3.8 Ga", desc:"海洋里出现最早的微生物。"},
+      {t:(4.54-2.4)/4.54*24, name:"大氧化事件", age:"2.4 Ga", desc:"光合作用把氧气写进大气。"},
+      {t:(4.54-0.541)/4.54*24, name:"寒武纪生命大爆发", age:"541 Ma", desc:"动物第一次变得可见。"},
+      {t:(4.54-0.252)/4.54*24, name:"二叠纪末大灭绝", age:"252 Ma", desc:"地球史上最大的一次灭绝。"},
+      {t:(4.54-0.066)/4.54*24, name:"恐龙灭绝", age:"66 Ma", desc:"一颗小行星结束了白垩纪。"},
+      {t:(4.54-0.0003)/4.54*24, name:"智人出现", age:"300 ka", desc:"人类在最后几秒出现。"},
+      {t:24, name:"现在", age:"今天", desc:"你正在读这一行。"}
+    ];
+
+    /* =========================================================
+       COVER FLOW
+       ========================================================= */
+    const coverStage = $("#coverStage");
+    const coverCat = $("#coverCat");
+    const coverTitle = $("#coverTitle");
+    const coverEn = $("#coverEn");
+    const coverCount = $("#coverCount");
+    const coverThumbs = $("#coverThumbs");
+    const coverFlow = $("#coverFlow");
+    let activeCover = 0;
+    let coverCards = [];
+    let thumbEls = [];
+
+    function buildCovers(){
+      if (!coverStage || !coverThumbs) return;
+      COVERS.forEach((item, i) => {
+        const card = document.createElement("article");
+        card.className = "cover-card";
+        card.dataset.index = String(i);
+        card.innerHTML = '<img src="' + item.src + '" alt="' + item.alt + '" loading="' + (i < 2 ? "eager" : "lazy") + '" draggable="false">'
+          + '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>'
+          + '<div class="cover-inside"><span><b>' + item.title + '</b><span>' + item.en + '</span></span><span class="cover-age">' + item.age + '</span></div>';
+        coverStage.appendChild(card);
+        coverCards.push(card);
+
+        const thumb = document.createElement("button");
+        thumb.className = "thumb";
+        thumb.type = "button";
+        thumb.dataset.index = String(i);
+        thumb.setAttribute("aria-label", "查看第 " + (i + 1) + " 张：" + item.title);
+        thumb.innerHTML = '<img src="' + item.src + '" alt="" loading="lazy">';
+        thumb.addEventListener("click", () => setCover(i));
+        coverThumbs.appendChild(thumb);
+        thumbEls.push(thumb);
+      });
+      coverFlow.tabIndex = 0;
+      coverFlow.setAttribute("aria-label", "深时封面流，可用左右方向键切换");
+    }
+
+    function setCover(index){
+      if (!coverCards.length) return;
+      activeCover = (index + COVERS.length) % COVERS.length;
+      const item = COVERS[activeCover];
+      const stageW = coverStage.clientWidth || 800;
+      const small = window.innerWidth < 760;
+      coverCards.forEach((card, i) => {
+        let delta = i - activeCover;
+        if (Math.abs(delta) > COVERS.length / 2){
+          delta = delta > 0 ? delta - COVERS.length : delta + COVERS.length;
+        }
+        const abs = Math.abs(delta);
+        const hidden = small && abs > 0;
+        card.style.display = hidden ? "none" : "block";
+        const x = hidden ? (delta > 0 ? stageW : -stageW) : delta * Math.min(stageW * 0.34, 330);
+        const z = hidden ? -360 : -abs * 105;
+        const ry = hidden ? 0 : delta * -10;
+        const scale = hidden ? .9 : (abs === 0 ? 1 : (abs === 1 ? .78 : .58));
+        const opacity = hidden ? 0 : (abs === 0 ? 1 : (abs === 1 ? .64 : .26));
+        card.style.transform = "translate(-50%,-50%) translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + ry + "deg) scale(" + scale + ")";
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(20 - abs);
+        card.style.pointerEvents = abs === 0 ? "auto" : "none";
+        card.classList.toggle("is-active", abs === 0);
+        card.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
+      });
+      coverCat.textContent = item.cat;
+      coverTitle.textContent = item.title;
+      coverEn.textContent = item.en;
+      coverCount.textContent = pad(activeCover + 1) + " / " + pad(COVERS.length);
+      thumbEls.forEach((el, i) => {
+        el.classList.toggle("is-active", i === activeCover);
+        el.setAttribute("aria-current", i === activeCover ? "true" : "false");
+      });
+    }
+
+    function shiftCover(direction){ setCover(activeCover + direction); }
+    function initCoverFlow(){
+      buildCovers();
+      setCover(0);
+      const prev = $("#coverPrev"), next = $("#coverNext");
+      if (prev) prev.addEventListener("click", () => shiftCover(-1));
+      if (next) next.addEventListener("click", () => shiftCover(1));
+      coverFlow.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft"){ e.preventDefault(); shiftCover(-1); }
+        if (e.key === "ArrowRight"){ e.preventDefault(); shiftCover(1); }
+      });
+      let startX = 0, drag = false, moved = false;
+      coverStage.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        drag = true; moved = false; startX = e.clientX;
+        if (coverStage.setPointerCapture) coverStage.setPointerCapture(e.pointerId);
+      });
+      coverStage.addEventListener("pointermove", e => {
+        if (!drag) return;
+        if (Math.abs(e.clientX - startX) > 8) moved = true;
+      });
+      coverStage.addEventListener("pointerup", e => {
+        if (!drag) return;
+        const dx = e.clientX - startX;
+        drag = false;
+        if (Math.abs(dx) > 40){ shiftCover(dx < 0 ? 1 : -1); }
+        else if (moved){ /* don't trigger a card action */ }
+      });
+      coverStage.addEventListener("pointercancel", () => { drag = false; });
+      window.addEventListener("resize", () => setCover(activeCover));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setCover(activeCover));
+    }
+
+    /* =========================================================
+       STRATA
+       ========================================================= */
+    function initStrata(){
+      const rows = $$(".strata-row");
+      const coreSegs = $$(".core-seg");
+      const ageEl = $("#strataAge"), unitEl = $("#strataUnit"), nameEl = $("#strataName"), enEl = $("#strataEn"), noteEl = $("#strataNote");
+      if (!rows.length) return;
+      let active = 0;
+      function setStrata(i){
+        active = i;
+        rows.forEach((row, n) => row.classList.toggle("is-active", n === i));
+        coreSegs.forEach((seg, n) => seg.classList.toggle("is-active", n === (rows[i].dataset.core ? Number(rows[i].dataset.core) : i)));
+        const row = rows[i];
+        const isHuman = i === rows.length - 1;
+        if (ageEl) ageEl.textContent = isHuman ? "0.3" : (row.dataset.age || "");
+        if (unitEl) unitEl.textContent = isHuman ? "Ma" : "Ga";
+        if (nameEl) nameEl.textContent = row.dataset.name || "";
+        if (enEl) enEl.textContent = row.dataset.en || "";
+        if (noteEl) noteEl.textContent = row.dataset.note || "";
+      }
+      rows.forEach((row, i) => {
+        row.addEventListener("click", () => setStrata(i));
+        row.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " "){ e.preventDefault(); setStrata(i); }
+        });
+      });
+      if ("IntersectionObserver" in window){
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) setStrata(rows.indexOf(entry.target));
+          });
+        }, {rootMargin:"-35% 0px -45% 0px", threshold:0});
+        rows.forEach(row => obs.observe(row));
+      }
+      setStrata(0);
+    }
+
+    /* =========================================================
+       SPECIMENS + LIGHTBOX
+       ========================================================= */
+    function initSpecimens(){
+      const cards = $$(".spec-card");
+      const buttons = $$(".filter-btn");
+      const count = $("#filterCount");
+      const lightbox = $("#lightbox");
+      const lbImg = $("#lightboxImg");
+      const lbTitle = $("#lightboxTitle");
+      const lbMeta = $("#lightboxMeta");
+      const lbIndex = $("#lightboxIndex");
+      const lbClose = $("#lightboxClose");
+      let lastFocus = null;
+
+      function updateCount(){
+        const shown = cards.filter(c => !c.classList.contains("is-hidden")).length;
+        if (count) count.textContent = pad(shown) + " / " + pad(cards.length);
+      }
+      function filter(cat){
+        buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === cat ? "true" : "false"));
+        cards.forEach(card => {
+          const show = cat === "all" || card.dataset.cat === cat;
+          card.classList.toggle("is-hidden", !show);
+          card.setAttribute("aria-hidden", show ? "false" : "true");
+        });
+        updateCount();
+      }
+      buttons.forEach(b => b.addEventListener("click", () => filter(b.dataset.filter || "all")));
+      filter("all");
+
+      function openLightbox(index){
+        const card = cards[index];
+        if (!card || !lightbox) return;
+        lastFocus = document.activeElement;
+        const img = $("img", card);
+        const title = $("h3", card);
+        const meta = $(".spec-caption p", card);
+        const no = $(".spec-no", card);
+        lbImg.src = img ? img.src : "";
+        lbImg.alt = img ? img.alt : "";
+        lbTitle.textContent = title ? title.textContent : "";
+        lbMeta.textContent = meta ? meta.textContent : "";
+        lbIndex.textContent = no ? no.textContent : "";
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+      function closeLightbox(){
+        if (!lightbox || !lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+      $$(".spec-thumb").forEach(btn => btn.addEventListener("click", () => openLightbox(Number(btn.dataset.index))));
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lightbox) lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+    }
+
+    /* =========================================================
+       DEEP TIME CLOCK
+       ========================================================= */
+    function initClock(){
+      const range = $("#dayRange");
+      const ticks = $("#clockTicks");
+      const dots = $("#clockDots");
+      const arc = $("#clockArc");
+      const timeEl = $("#clockTime");
+      const dayEl = $("#dayReadout");
+      const eventEl = $("#clockEvent");
+      const ageEl = $("#clockAge");
+      const list = $("#eventList");
+      if (!range || !ticks || !dots || !arc) return;
+      const R = 214, C = 2 * Math.PI * R;
+      arc.style.strokeDasharray = C.toFixed(2);
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      function point(t, radius){
+        const a = (t / 24) * Math.PI * 2 - Math.PI / 2;
+        return {x: 270 + Math.cos(a) * radius, y: 270 + Math.sin(a) * radius, a: a};
+      }
+      for (let i=0;i<96;i++){
+        const t = i / 96 * 24;
+        const p1 = point(t, i % 4 === 0 ? 198 : 203);
+        const p2 = point(t, 214);
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", p1.x.toFixed(2)); line.setAttribute("y1", p1.y.toFixed(2));
+        line.setAttribute("x2", p2.x.toFixed(2)); line.setAttribute("y2", p2.y.toFixed(2));
+        line.setAttribute("class", "tick" + (i % 4 === 0 ? " major" : ""));
+        ticks.appendChild(line);
+      }
+      EVENTS.forEach((ev, i) => {
+        const p = point(ev.t, R);
+        const dot = document.createElementNS(svgNS, "circle");
+        dot.setAttribute("cx", p.x.toFixed(2)); dot.setAttribute("cy", p.y.toFixed(2));
+        dot.setAttribute("r", "4"); dot.setAttribute("class", "event-dot");
+        dot.setAttribute("data-event", String(i)); dot.setAttribute("tabindex", "0");
+        dot.setAttribute("role", "button"); dot.setAttribute("aria-label", ev.name + "，" + ev.age);
+        dot.addEventListener("click", () => setClock(ev.t));
+        dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); setClock(ev.t); } });
+        dots.appendChild(dot);
+      });
+      EVENTS.forEach((ev, i) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "event-btn"; b.dataset.event = String(i);
+        b.innerHTML = '<span class="ev-time">' + formatTime(ev.t) + '</span><span class="ev-name">' + ev.name + '</span><span class="ev-age">' + ev.age + '</span>';
+        b.addEventListener("click", () => setClock(ev.t));
+        li.appendChild(b); list.appendChild(li);
+      });
+
+      function formatTime(t){
+        if (t >= 23.9999) return "24:00";
+        const total = Math.max(0, t) * 3600;
+        const h = Math.floor(total / 3600) % 24;
+        const m = Math.floor((total % 3600) / 60);
+        const s = Math.floor(total % 60);
+        if (t >= 23.99) return pad(h) + ":" + pad(m) + ":" + pad(s);
+        return pad(h) + ":" + pad(m);
+      }
+      function setClock(value){
+        const t = Math.max(0, Math.min(24, Number(value)));
+        range.value = String(t);
+        const pct = (t / 24) * 100;
+        range.style.setProperty("--p", pct.toFixed(2) + "%");
+        arc.style.strokeDashoffset = String(C * (1 - t / 24));
+        const label = formatTime(t);
+        if (timeEl) timeEl.textContent = label;
+        if (dayEl) dayEl.textContent = label;
+        let nearest = EVENTS[0];
+        EVENTS.forEach(ev => { if (Math.abs(ev.t - t) < Math.abs(nearest.t - t)) nearest = ev; });
+        if (eventEl) eventEl.textContent = nearest.name;
+        if (ageEl) ageEl.textContent = nearest.age;
+        $$(".event-dot", dots).forEach(dot => dot.classList.toggle("is-active", Number(dot.dataset.event) === EVENTS.indexOf(nearest)));
+        $$(".event-btn", list).forEach(btn => btn.classList.toggle("is-active", Number(btn.dataset.event) === EVENTS.indexOf(nearest)));
+      }
+      range.addEventListener("input", () => setClock(range.value));
+      setClock(24);
+    }
+
+    /* =========================================================
+       INTRO / opening sequence
+       ========================================================= */
+    function initIntro(){
+      const intro = $("#intro");
+      if (!intro) return;
+      const bar = $("#introBar");
+      const count = $("#introCount");
+      const skip = $("#introSkip");
+      const noIntro = new URLSearchParams(location.search).get("nointro") === "1";
+      if (reduceMotion || noIntro){
+        intro.remove();
+        return;
+      }
+      document.body.classList.add("intro-lock");
+      intro.setAttribute("aria-hidden", "false");
+      let done = false;
+      function finish(){
+        if (done) return;
+        done = true;
+        intro.classList.add("is-done");
+        intro.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("intro-lock");
+        window.setTimeout(() => { if (intro && intro.parentNode) intro.remove(); }, 900);
+      }
+      const start = performance.now();
+      const duration = 1900;
+      function tick(now){
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        if (bar) bar.style.width = (p * 100).toFixed(2) + "%";
+        if (count) count.textContent = String(Math.round(4540 * eased)).padStart(4, "0");
+        if (p < 1) requestAnimationFrame(tick);
+        else window.setTimeout(finish, 260);
+      }
+      requestAnimationFrame(tick);
+      if (skip) skip.addEventListener("click", finish);
+      intro.addEventListener("keydown", e => { if (e.key === "Escape") finish(); });
+      window.setTimeout(finish, 3400);
+    }
+
+    /* =========================================================
+       REVEAL / HEADER / PROGRESS / CURSOR
+       ========================================================= */
+    function initReveal(){
+      const els = $$(".reveal");
+      if (!("IntersectionObserver" in window)){ els.forEach(el => el.classList.add("is-in")); return; }
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting){ entry.target.classList.add("is-in"); obs.unobserve(entry.target); } });
+      }, {rootMargin:"0px 0px -8% 0px", threshold:.06});
+      els.forEach(el => obs.observe(el));
+    }
+
+    function initChrome(){
+      const head = $("#siteHead"), progress = $("#readProgress");
+      const root = document.documentElement;
+      const coverImgs = $$(".cover-card img");
+      const specImgs = $$(".spec-thumb img");
+      const bandImg = $(".image-band img");
+      let parallaxRaf = 0;
+      const applyParallax = () => {
+        parallaxRaf = 0;
+        if (reduceMotion) return;
+        const y = window.scrollY || 0;
+        const a = Math.max(-150, Math.min(150, y * -0.035));
+        const b = Math.max(-220, Math.min(220, y * 0.06));
+        const g = Math.max(-120, Math.min(120, y * 0.022));
+        root.style.setProperty("--parallax-a", a.toFixed(2) + "px");
+        root.style.setProperty("--parallax-b", b.toFixed(2) + "px");
+        root.style.setProperty("--parallax-grid", g.toFixed(2) + "px");
+
+        const coverShift = Math.max(-28, Math.min(28, y * 0.04));
+        coverImgs.forEach(img => img.style.setProperty("--cover-y", coverShift.toFixed(2) + "px"));
+
+        specImgs.forEach((img, i) => {
+          const card = img.closest(".spec-card");
+          if (!card || card.classList.contains("is-hidden")) return;
+          const r = card.getBoundingClientRect();
+          const rel = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          const dir = i % 2 ? -1 : 1;
+          const shift = Math.max(-28, Math.min(28, rel * 34 * dir));
+          img.style.setProperty("--img-y", shift.toFixed(2) + "px");
+        });
+
+        if (bandImg){
+          const r = bandImg.closest(".image-band").getBoundingClientRect();
+          const rel = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          const shift = Math.max(-54, Math.min(54, rel * -44));
+          bandImg.style.setProperty("--band-y", shift.toFixed(2) + "px");
+        }
+      };
+      const queueParallax = () => {
+        if (!parallaxRaf) parallaxRaf = requestAnimationFrame(applyParallax);
+      };
+      const onScroll = () => {
+        const y = window.scrollY || 0;
+        if (head) head.classList.toggle("is-scrolled", y > 28);
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progress) progress.style.width = Math.min(100, y / max * 100).toFixed(2) + "%";
+        aurora.setScroll(Math.min(1, y / max));
+        queueParallax();
+      };
+      window.addEventListener("scroll", onScroll, {passive:true});
+      window.addEventListener("resize", queueParallax, {passive:true});
+      onScroll();
+      applyParallax();
+
+      if (window.matchMedia("(pointer:fine)").matches && !reduceMotion){
+        const dot = $("#cursor");
+        if (dot){
+          document.body.classList.add("cursor-on");
+          let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, hasPointer = false;
+          document.addEventListener("pointermove", e => {
+            tx = e.clientX; ty = e.clientY;
+            if (!hasPointer){ hasPointer = true; x = tx; y = ty; }
+            dot.classList.add("is-visible");
+              dot.classList.toggle("is-active", !!e.target.closest("a,button,input,[tabindex='0']"));
+          }, {passive:true});
+          const loop = now => {
+            const dt = 16;
+            const k = 1 - Math.exp(-dt / 31);
+            x += (tx - x) * k; y += (ty - y) * k;
+            dot.style.transform = "translate3d(" + (x - 2) + "px," + (y - 2) + "px,0)";
+            requestAnimationFrame(loop);
+          };
+          requestAnimationFrame(loop);
+        }
+      }
+    }
+
+    /* =========================================================
+       BOOT
+       ========================================================= */
+    initIntro();
+    initCoverFlow();
+    initStrata();
+    initSpecimens();
+    initClock();
+    initReveal();
+    initChrome();
+    window.addEventListener("resize", () => setCover(activeCover));
+  })();
+</script>
+</body>
+</html>
+</main>
+</body>
+</html>
